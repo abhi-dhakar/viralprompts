@@ -3,7 +3,6 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import PromptCard from "./PromptCard";
 
-// This component receives the pre-fetched data as props from the server component
 export default function ProfileTabs({ submittedPrompts, savedPrompts }) {
   return (
     <Tabs defaultValue="my-prompts" className="w-full">
@@ -20,7 +19,7 @@ export default function ProfileTabs({ submittedPrompts, savedPrompts }) {
             ))
           ) : (
             <p className="col-span-full text-center text-muted-foreground">
-              You haven't submitted any prompts yet.
+              {`You haven't submitted any prompts yet.`}
             </p>
           )}
         </div>
@@ -34,7 +33,7 @@ export default function ProfileTabs({ submittedPrompts, savedPrompts }) {
             ))
           ) : (
             <p className="col-span-full text-center text-muted-foreground">
-              You haven't saved any prompts yet.
+              {`You haven't saved any prompts yet.`}
             </p>
           )}
         </div>

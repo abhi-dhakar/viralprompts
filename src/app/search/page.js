@@ -10,7 +10,7 @@ export default async function SearchPage({ searchParams }) {
     <div className="container mx-auto px-4 py-8">
       {query && (
         <h2 className="text-xl font-semibold mb-6">
-          Showing results for: <span className="italic">"{query}"</span>
+          {`Showing results for: "${query}"`}
         </h2>
       )}
 
