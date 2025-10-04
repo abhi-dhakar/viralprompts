@@ -10,16 +10,13 @@ import { Label } from "@/components/ui/label";
 import Image from "next/image";
 import { LoaderCircle } from "lucide-react";
 
-export default function SubmitPage() {
+export default function SubmitForm() {
   const router = useRouter();
   const { data: session, status } = useSession();
 
-  // State for form fields
   const [promptText, setPromptText] = useState("");
   const [tags, setTags] = useState("");
   const [aiModel, setAiModel] = useState("Google Banana");
-
-  // State for file handling
   const [file, setFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -69,7 +66,7 @@ export default function SubmitPage() {
         throw new Error(errorData.error || "Failed to submit prompt");
       }
 
-      router.push("/");
+      router.push("/"); // redirect after successful submission
     } catch (err) {
       setError(err.message);
     } finally {
@@ -78,8 +75,10 @@ export default function SubmitPage() {
   };
 
   if (status === "loading") return <p>Loading...</p>;
-  if (status === "unauthenticated")
-    return <p>Access Denied. Please sign in.</p>;
+  if (status === "unauthenticated") {
+    router.push("/sign-in");
+    return null;
+  }
 
   return (
     <div className="max-w-2xl mx-auto p-4">
@@ -128,7 +127,7 @@ export default function SubmitPage() {
           />
         </div>
 
-        {/* AI Model (Text Input) */}
+        {/* AI Model */}
         <div>
           <Label htmlFor="aiModel">AI Model</Label>
           <Input
@@ -143,9 +142,13 @@ export default function SubmitPage() {
         {error && <p className="text-red-500">{error}</p>}
 
         {/* Submit Button */}
-        <Button type="submit" disabled={isSubmitting} className="w-full">
+        <Button
+          type="submit"
+          disabled={isSubmitting}
+          className="w-full flex items-center justify-center gap-2"
+        >
           {isSubmitting ? "Submitting..." : "Submit Prompt"}
-          <LoaderCircle/>
+          {isSubmitting && <LoaderCircle className="animate-spin w-5 h-5" />}
         </Button>
       </form>
     </div>
