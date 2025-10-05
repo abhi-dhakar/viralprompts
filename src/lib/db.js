@@ -19,7 +19,8 @@ async function connectDB() {
 
   if (!cached.promise) {
     const opts = {
-      bufferCommands: false, // Disabling this can sometimes provide clearer errors
+      bufferCommands: false,
+      serverSelectionTimeoutMS: 30000, // <-- ADD THIS LINE (30 seconds) // Disabling this can sometimes provide clearer errors
     };
 
     cached.promise = mongoose.connect(MONGODB_URI, opts).then((mongoose) => {
