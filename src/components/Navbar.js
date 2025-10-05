@@ -8,6 +8,10 @@ import { Search } from "lucide-react";
 import LoginButton from "./LoginButton";
 import SearchBar from "./SearchBar";
 
+import { Suspense } from "react";
+import SearchBarFallback from "./SearchBarFallback";
+
+
 export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
 
@@ -49,10 +53,12 @@ export default function Navbar() {
             <>
               {/* Search Active Mobile View (Full-width Search Bar) */}
               <div className="w-full">
-                <SearchBar
-                  isMobileSearchOpen={true}
-                  onMobileClose={() => setSearchOpen(false)}
-                />
+                <Suspense fallback={<SearchBarFallback />}>
+                  <SearchBar
+                    isMobileSearchOpen={true}
+                    onMobileClose={() => setSearchOpen(false)}
+                  />
+                </Suspense>
               </div>
             </>
           )}
@@ -79,7 +85,9 @@ export default function Navbar() {
 
           {/* Desktop Search */}
           <div className="flex-1 max-w-xl">
-            <SearchBar />
+            <Suspense fallback={<SearchBarFallback />}>
+              <SearchBar />
+            </Suspense>
           </div>
 
           {/* Desktop Links & Actions */}
