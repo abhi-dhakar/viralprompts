@@ -1,3 +1,4 @@
+export const revalidate = 3600;
 import { getPromptBySlug } from "@/lib/actions/prompt.actions";
 import Image from "next/image";
 import { notFound } from "next/navigation";

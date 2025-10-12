@@ -8,6 +8,8 @@ import Link from "next/link";
 import { Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
+export const revalidate = 60;
+
 export default async function HomePage() {
   // 1. Fetch data on the server
   const prompts = await getAllPrompts();
