@@ -7,10 +7,10 @@ import Footer from "@/components/Footer";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: "ViralPrompts.in",
+  title: "ViralPrompts",
   description: "The World's Source for Trending AI Prompts",
   icons: {
-    icon: "/favicon.png",
+    icon: "/logo.jpg",
   },
 };
 
