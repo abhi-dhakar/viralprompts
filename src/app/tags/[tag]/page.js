@@ -71,7 +71,7 @@ export default async function TagPage({ params }) {
                 No Prompts Found
               </h2>
               <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mb-6">
-                There are currently no prompts with the "{tagName}" tag.
+                There are currently no prompts with the {tagName} tag.
               </p>
               <Link href="/">
                 <Button>
